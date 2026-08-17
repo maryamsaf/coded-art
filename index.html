@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coded pictures</title>
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --ink: #f3f3f3;
+      --muted: #8a8a8a;
+      --line: #2a2a2a;
+    }
+    body[data-theme="white"] {
+      --bg: #f4f4f2;
+      --ink: #161616;
+      --muted: #6a6a6a;
+      --line: #d8d8d4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .theme-rail {
+      width: 88px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 10px;
+      gap: 18px;
+    }
+    .theme-rail .label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+    .swatch-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+    }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+    }
+    .swatch.dark { background: #000; }
+    .swatch.light { background: #fff; }
+    .swatch-wrap span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .swatch-wrap.active .swatch {
+      box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink);
+    }
+    .swatch-wrap.active span { color: var(--ink); }
+    main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    canvas {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 32px);
+      width: auto;
+      height: auto;
+      background: #000;
+    }
+    body[data-theme="white"] canvas { background: #fcfcfc; }
+  </style>
+</head>
+<body data-theme="black">
+  <aside class="theme-rail">
+    <div class="label">THEME</div>
+    <button class="swatch-wrap active" data-theme="black" type="button">
+      <span class="swatch dark"></span>
+      <span>Dark</span>
+    </button>
+    <button class="swatch-wrap" data-theme="white" type="button">
+      <span class="swatch light"></span>
+      <span>Light</span>
+    </button>
+  </aside>
+  <main>
+    <canvas id="stage" width="1672" height="941"></canvas>
+  </main>
+  <script src="js/data-black.js"></script>
+  <script src="js/data-white.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/cube.js?v=12"></script>
+  <script src="js/scene.js?v=25"></script>
+  <script>
+    (async function () {
+      const scene = new Scene(document.getElementById("stage"));
+      document.querySelectorAll("[data-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => scene.setTheme(btn.getAttribute("data-theme")));
+      });
+      await scene.start();
+    })();
+  </script>
+</body>
+</html>
